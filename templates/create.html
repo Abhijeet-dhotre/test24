@@ -1,0 +1,39 @@
+<!-- templates/create.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-2xl mx-auto p-6">
+  <div class="bg-white rounded-xl p-6 card-shadow">
+    <h2 class="text-2xl font-semibold mb-3">Create new post</h2>
+    <form method="POST" enctype="multipart/form-data" class="space-y-4">
+      <label class="block">
+        <div class="text-sm text-gray-600 mb-1">Image</div>
+        <input type="file" name="image" accept="image/*" required class="w-full">
+      </label>
+
+      <label class="block">
+        <div class="text-sm text-gray-600 mb-1">Title</div>
+        <input name="title" class="w-full rounded-lg border border-gray-200 p-3" placeholder="Add a short title" required>
+      </label>
+
+      <label class="block">
+        <div class="text-sm text-gray-600 mb-1">Description</div>
+        <textarea name="description" rows="4" class="w-full rounded-lg border border-gray-200 p-3" placeholder="Describe your kolam"></textarea>
+      </label>
+
+      <label class="block">
+        <div class="text-sm text-gray-600 mb-1">Tags (comma separated)</div>
+        <input name="tags" class="w-full rounded-lg border border-gray-200 p-3" placeholder="e.g. festival, geometric">
+      </label>
+
+      <div class="flex gap-3">
+        <button type="submit" class="bg-gradient-to-r from-[#ff7a18] to-[#ff3d3d] text-white px-6 py-2 rounded-lg">Upload</button>
+        <a href="{{ url_for('home') }}" class="px-4 py-2 border rounded-lg">Cancel</a>
+      </div>
+    </form>
+
+    {% if error %}
+    <p class="text-red-500 mt-3">{{ error }}</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

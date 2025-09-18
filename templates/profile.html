@@ -1,0 +1,55 @@
+<!-- templates/profile.html -->
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 py-10">
+  <div class="flex items-center gap-4 mb-6">
+    <div class="w-16 h-16 rounded-full bg-gray-200 flex items-center justify-center text-2xl font-bold">
+      {{ profile_user[1][:1] | upper }}
+    </div>
+    <div>
+      <h2 class="text-2xl font-semibold">{{ profile_user[2] }}</h2>
+      <p class="text-sm text-gray-600">@{{ profile_user[1] }}</p>
+    </div>
+  </div>
+
+  <h3 class="text-lg font-semibold mb-3">Uploads</h3>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+    {% for u in uploads %}
+    <div class="bg-white rounded-xl overflow-hidden card-shadow">
+      <img src="{{ u.url }}" class="w-full h-44 object-cover">
+      <div class="p-3 flex items-center justify-between">
+        <div class="font-semibold">{{ u.title }}</div>
+
+        <!-- Delete button (only for own profile) -->
+        {% if session.get('username') == profile_user[1] %}
+        <form action="{{ url_for('delete_post', post_id=u.id) }}" method="post"
+              onsubmit="return confirm('Are you sure you want to delete this post?');">
+          <button type="submit"
+                  class="px-3 py-1 text-sm rounded-full bg-gradient-to-r from-[#ff7a18] to-[#ff3d3d] text-white shadow hover:opacity-90">
+            Delete
+          </button>
+        </form>
+        {% endif %}
+      </div>
+    </div>
+    {% else %}
+    <div class="text-gray-500">No uploads yet</div>
+    {% endfor %}
+  </div>
+
+  <h3 class="text-lg font-semibold mb-3">Liked</h3>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for l in liked %}
+    <div class="bg-white rounded-xl overflow-hidden card-shadow">
+      <img src="{{ l.url }}" class="w-full h-44 object-cover">
+      <div class="p-3">
+        <div class="font-semibold">{{ l.title }}</div>
+        <div class="text-sm text-gray-600">by {{ l.username }}</div>
+      </div>
+    </div>
+    {% else %}
+    <div class="text-gray-500">No likes yet</div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

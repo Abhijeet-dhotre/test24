@@ -1,0 +1,36 @@
+<!-- templates/signup.html -->
+{% extends "base.html" %}
+{% block content %}
+<section class="min-h-screen flex items-center justify-center px-4 bg-[#fffaf8]">
+  <div class="max-w-md w-full">
+    <div class="bg-white p-8 rounded-2xl shadow-xl">
+      <div class="flex items-center justify-center mb-6 -mt-2">
+        <div class="w-12 h-12 rounded-full bg-gradient-to-b from-[#ff7a18] to-[#ff3d3d] flex items-center justify-center shadow-md">
+          <div class="w-3.5 h-3.5 rounded-sm bg-white"></div>
+        </div>
+      </div>
+
+      <h2 class="text-2xl font-bold text-center mb-1">Join Kolam Community</h2>
+      <p class="text-center text-gray-500 mb-6">Create your account to start sharing kolam art</p>
+
+      <form method="POST" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input name="username" placeholder="username" required class="w-full rounded-lg border border-gray-200 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200">
+          <input name="name" placeholder="Your Name" required class="w-full rounded-lg border border-gray-200 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200">
+        </div>
+        <input type="email" name="email" placeholder="your@email.com" required class="w-full rounded-lg border border-gray-200 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200">
+        <input type="password" name="password" placeholder="At least 6 characters" required class="w-full rounded-lg border border-gray-200 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200">
+        <input type="password" name="confirm" placeholder="Confirm your password" required class="w-full rounded-lg border border-gray-200 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-orange-200">
+        <button class="w-full py-3 rounded-lg bg-gradient-to-r from-[#ff7a18] to-[#ff3d3d] text-white font-semibold shadow-md">Create Account</button>
+      </form>
+
+      {% if error %}
+      <p class="text-red-500 text-center mt-3">{{ error }}</p>
+      {% endif %}
+
+      <p class="text-sm text-gray-500 mt-4 text-center">Already have an account? <a href="{{ url_for('signin') }}" class="text-orange-500 font-medium">Sign in here</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
